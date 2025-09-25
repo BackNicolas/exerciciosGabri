@@ -1,0 +1,14 @@
+
+package com.mycompany.exercicios;
+
+public class ContCaract {
+    private String frase;
+
+    public ContCaract(String frase) {
+        this.frase = frase;
+    }
+    
+    public int ContarCarac(){
+      return this.frase.length();
+    }
+}
