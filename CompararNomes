@@ -1,0 +1,20 @@
+package com.mycompany.exercicios;
+
+public class CompararNomes {
+    private String nome1;
+    private String nome2;
+
+    public CompararNomes(String nome1, String nome2) {
+        this.nome1 = nome1;
+        this.nome2 = nome2;
+    }
+    
+    public String comparar(){
+        
+        if (this.nome1.equals(this.nome2)){
+            return "Os nomes são iguais";
+        }else{
+            return "Os nomes são diferentes";
+        }
+    }
+}
