@@ -1,0 +1,176 @@
+package com.mycompany.exercicios;
+
+import java.util.Scanner;
+
+
+public class Exercicios {
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        
+        //Atividade 1
+        System.out.println("ATIVIDADE 1");
+        
+        System.out.print("digite uma frase: ");
+        String inserirFrase = sc.next();
+        ContCaract frase = new ContCaract(inserirFrase);        
+        int conta = frase.ContarCarac();
+                
+        System.out.println(conta);
+        
+        //Atividade 2
+         System.out.println("ATIVIDADE 2");
+        
+        System.out.print("Digite o primeiro nome");
+        String nome1 = sc.next();
+        
+        System.out.print("Digite o segundo nome");
+        String nome2 = sc.next();
+        
+        CompararNomes nomes = new CompararNomes(nome1, nome2);     
+        String compa = nomes.comparar();
+        
+        System.out.println(compa);
+        
+        
+        // Atividade 3 
+         System.out.println("ATIVIDADE 3");
+         
+        System.err.print("Insira o seu texto:");
+        String fraseAtv3 = sc.next();
+        
+        String toLowerCase = fraseAtv3.toLowerCase();
+        System.out.println(toLowerCase);
+        
+        String toUpperCase = fraseAtv3.toUpperCase();
+        System.out.println(toUpperCase);
+        
+        
+        //Atividade 4
+        System.out.println("ATIVIDADE 4");        
+        System.out.println("Digite uma palavra para verificar se é um palíndromo (sem espaços ou acentos):");
+        String palavraOriginal = sc.next();
+
+        String palavra = palavraOriginal.toLowerCase();
+
+        String palavraInvertida = "";
+
+        for (int i = palavra.length() - 1; i >= 0; i--) {
+            palavraInvertida = palavraInvertida + palavra.charAt(i);
+        }
+
+        if (palavra.equals(palavraInvertida)) {
+            System.out.println("\n--- Resultado ---");
+            System.out.println("A palavra \"" + palavraOriginal + "\" e um PALÍNDROMO.");
+        } else {
+            System.out.println("\n--- Resultado ---");
+            System.out.println("A palavra \"" + palavraOriginal + "\" Nao e um palíndromo.");
+        }
+        
+        
+        //atividade 5
+        System.out.println("ATIVIDADE 5");
+        
+        System.out.print("Digite uma frase:");
+        String frase5 = sc.next();
+
+        final int numeroDeCaracteres = 5;
+
+
+        if (frase5.length() >= numeroDeCaracteres) {
+
+            String primeiras = frase5.substring(0, numeroDeCaracteres);
+
+            System.out.println("Os " + numeroDeCaracteres + " primeiros caracteres são: \"" + primeiras + "\"");
+        } else {
+            
+            System.out.println("A frase completa é: \"" + frase + "\"");
+        }
+        
+        //atividade 6
+        System.out.println("ATIVIDADE 6");
+        System.out.println("Digite uma frase e eu substituirei todos os 'a' por 'e':");
+        String fraseOriginal = sc.nextLine();
+
+        String fraseModificada = fraseOriginal.replace('a', 'e');
+
+        System.out.println("Frase Original:    " + fraseOriginal);
+        System.out.println("Frase Modificada:  " + fraseModificada);
+        
+        //atividade 7
+        System.out.println("ATIVIDADE 7");
+        System.out.println("Digite uma frase:");
+        String fraseOriginal2 = sc.nextLine();
+
+        String frase3 = fraseOriginal2.toLowerCase();
+
+        int contadorVogais = 0;
+
+        for (int i = 0; i < frase3.length(); i++) {
+            
+            char caractere = frase3.charAt(i);
+
+            if (caractere == 'a' || caractere == 'e' || caractere == 'i' || caractere == 'o' || caractere == 'u') {
+                contadorVogais++;
+            }
+        }
+
+        System.out.println("Frase digitada: \"" + fraseOriginal + "\"");
+        System.out.println("Total de vogais (a, e, i, o, u) na frase: " + contadorVogais);
+        
+        //atividade 8
+        System.out.println("ATIVIDADE 8");
+        System.out.println("Digite seu nome completo:");
+        String nomeComEspacos = sc.nextLine();
+
+        String nomeLimpo = nomeComEspacos.trim();
+
+        System.out.println("Nome Original (tamanho " + nomeComEspacos.length() + "): \"" + nomeComEspacos + "\"");
+        System.out.println("Nome Limpo (tamanho " + nomeLimpo.length() + "): \"" + nomeLimpo + "\"");
+
+        //atividade 9
+        System.out.println("ATIVIDADE 9");
+        System.out.println("Digite uma frase completa:");
+        String frase4 = sc.nextLine();
+
+        System.out.println("Digite a palavra que você quer buscar na frase:");
+        String palavraBusca = sc.nextLine();
+
+        boolean contem = frase4.contains(palavraBusca);
+
+        System.out.println("Frase:" + frase4);
+        System.out.println("Palavra buscada:" + palavraBusca);
+
+        if (contem) {
+            System.out.println(" a palavra foi encontrada na frase.");
+        } else {
+            System.out.println(" a palavra não foi encontrada na frase.");
+        }
+        
+        
+        //ativitade 10
+        System.out.println("ATIVIDADE 10");
+        System.out.println("Digite o nome completo da pessoa:");
+        String nomeCompleto = sc.nextLine();
+
+        String nomeFormatado = nomeCompleto.trim().toUpperCase();
+
+        String[] partesDoNome = nomeFormatado.split("\\s+");
+
+        StringBuilder iniciais = new StringBuilder();
+
+        for (String parte : partesDoNome) {
+            
+            if (!parte.isEmpty()) {
+                char inicial = parte.charAt(0);
+                
+                iniciais.append(inicial);
+            }
+        }
+
+        System.out.println("Nome Completo: " + nomeCompleto);
+        System.out.println("Iniciais Geradas: " + iniciais.toString());
+        
+        sc.close();
+    }
+}
